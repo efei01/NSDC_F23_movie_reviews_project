@@ -36,4 +36,4 @@ The `C` regularization hyperparameter in `scikit-learn`'s `LogisticRegression` i
 The logistic regression model is refit on the entire training set with the optimal value for `C`, then used to predict the sentiment of the reviews in the test set
 
 ## Creating rating bins
-in progress...
+Suppose there are p unique words identified by `CountVectorizer`. Let $x^2$
