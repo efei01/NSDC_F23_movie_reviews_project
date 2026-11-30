@@ -29,11 +29,11 @@ Word counts returned by `CountVectorizer` are used as predictors
 ### Evaluation
 There isn't a class imbalance and the cost of misclassifying a positive review is the same as the cost of misclassifying a negative review, so accuracy serves as a sufficient evaluation metric
 
-### Model Selection
+### Model selection
 The `C` regularization hyperparameter in `scikit-learn`'s `LogisticRegression` is tuned using 5-fold CV on the training set over the grid {0.0001, 0.001, 0.01, 0.1, 1, 10, 100, 1000, 10000}. `max_iter` is fixed at 1000
 
-### Model Assessment
+### Model assessment
 The logistic regression model is refit on the entire training set with the optimal value for `C`, then used to predict the sentiment of the reviews in the test set
 
-## Creating rating bins
-Suppose there are p unique words identified by `CountVectorizer`. Let $x^2$
+## Designing a star-rating system
+Suppose there are $n$ reviews and $p$ unique words identified by `CountVectorizer`. Let $x_{i, j}$ be the count of the $j\text{th}$ word for the $i\text{th}$ review, $1 \leq i \leq n$, $1 \leq j \leq p$. For the $i\text{th}$ review, we compute a word coefficient sum (named `word_coef_sum` in the code) $s_i := \sum_{j=1}^p x_{i, j}$. To define the actual star-rating system, we create 10 equal-size intervals in $[\min\{s_1, s_2, \dots, s_n\}, \max\{s_1, s_2, \dots, s_n\}]$
